@@ -57,6 +57,7 @@ published.
 - hotfix 2026-11-14: `scaffold` reads every inventory table with Type, Name and Core columns; an inventory split into sections is no longer scaffolded only in part. `next` and the template say so.
 - hotfix 2026-11-15: CONTRIBUTING says what a release that changes the shape of files owes: its step in `intent-format migrate` and a small project of the previous version as a test. A .gitignore for local files.
 - hotfix 2026-11-17: on npm. `npx intent-format@1.2 check ./my-kb` runs the CLI from the package `intent-format` (npm version 1.2.1); `npx github:intentstudiodev/intent-format#v1.2` keeps working.
+- hotfix 2026-11-29: `intent-format init` works on its own: run in a folder, it sets up the knowledge base there, `<root>` defaulting to the current folder and `--name` to the folder's name ("my-product" → "My product"), with a line saying how to rename. Before, `init` alone printed only its usage line, while the website says "run it in any folder". Both arguments work as before.
 
 ## 1.0 (2026-10-20) — first public release
 
