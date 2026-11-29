@@ -64,7 +64,7 @@ Don't read the full spec unless a sheet sends you there.
 
 | Command | Does |
 |---|---|
-| `intent-format init <root> --name "<Name>" [--lifecycle planned]` | new project root with `V1.0/`, manifest, project card |
+| `intent-format init [<root>] [--name "<Name>"] [--lifecycle planned]` | new project root with `V1.0/`, manifest, project card; root defaults to the current folder, name to its folder name |
 | `intent-format new <type> "<Name>" --root <root> [--ws V1.0]` | mints a core, creates the card from its template, prints `<core> <path>` |
 | `intent-format mint <PREFIX> --root <root> [--count n]` | mints cores for flow steps (FS) and variants (SV screen, CV component, HV shell) |
 | `intent-format scaffold <root> --inventory <file>` | creates every card listed in an inventory table in one call (features first) and writes the cores back |

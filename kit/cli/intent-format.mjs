@@ -25,10 +25,12 @@ const HELP = `intent-format — Intent Format knowledge-base tool
 Usage: node <standard>/kit/cli/intent-format.mjs <command> [arguments]
 
 Commands
-  init <root> --name "<Name>" [--kb <slug>] [--version 1.0] [--lifecycle in-progress] [--modules a,b]
+  init [<root>] [--name "<Name>"] [--kb <slug>] [--version 1.0] [--lifecycle in-progress] [--modules a,b]
         Create a project root (_index.md, _ids.md, inputs/links.md), the workspace
         V<version>/ with intent-format.md, project.md and module folders; then regen.
-        <root> may already exist (e.g. with inputs/); refuses if it holds a manifest.
+        <root> defaults to the current folder; --name defaults to the root folder's name
+        ("my-product" → "My product"). <root> may already exist (e.g. with inputs/);
+        refuses if it holds a manifest.
   new <type> "<Name>" --root <root> [--ws V1.0] [--feature FT…] [--state <State>] [--parent FT…]
         Mint a core and write the card from its template. Prints "<core> <path>".
   scaffold <root> --inventory <file> [--ws V1.0]
@@ -125,10 +127,18 @@ function regenProject(S, root, log = console.log) {
 
 /* ---------------- commands ---------------- */
 
+// A product name from a folder name: "my-product" → "My product" (owner, 2026-11-29: `npx intent-format init` alone
+// must install into the folder it runs in, the folder the agent was opened in).
+const nameFromFolder = (abs) => {
+  const words = path.basename(abs).replace(/[-_.]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return words ? words[0].toUpperCase() + words.slice(1) : '';
+};
+
 function cmdInit(S, pos, f) {
-  const root = pos[0];
-  if (!root || !f.name) throw new Usage('init <root> --name "<Name>" [--kb <slug>] [--version 1.0] [--lifecycle in-progress] [--modules a,b]');
-  const name = String(f.name).trim();
+  const root = pos[0] || '.';
+  const fromFolder = !f.name;
+  const name = String(f.name || nameFromFolder(path.resolve(root))).trim();
+  if (!name) throw new Usage('init [<root>] --name "<Name>" — this folder has no usable name, so give one with --name');
   if (!name || /[[\]]/.test(name)) throw new Usage('--name must be non-empty and contain no [ or ]');
   const kb = f.kb || slugify(name, 'kb');
   if (!S.R.kbSlug.test(kb)) throw new Usage(`--kb "${kb}" is not a slug (a-z, 0-9, -)`);
@@ -162,6 +172,7 @@ function cmdInit(S, pos, f) {
     fs.writeFileSync(pfile, renderCard(S, 'project', { id: core, name }));
   }
   console.log(`initialised ${abs} (V${version} ${lifecycle}, kb ${kb}, ${ordered.length} modules)`);
+  if (fromFolder) console.log(`named "${name}" after the folder; to rename, change name: in V${version}/intent-format.md and project.md`);
   regenProject(S, abs);
 }
 
@@ -323,7 +334,7 @@ export function main(argv) {
   const table = { init: cmdInit, new: cmdNew, scaffold: cmdScaffold, mint: cmdMint, check: cmdCheck, regen: cmdRegen, branch: cmdBranch, next: cmdNext, frame: cmdFrame, migrate: cmdMigrate, open: cmdOpen, 'build-kit': cmdBuildKit };
   if (!table[cmd]) { console.error(`unknown command "${cmd}"\n\n${HELP}`); return 2; }
   // writing commands hold the project lock: parallel agents on one project take turns
-  const writes = { init: pos[0], new: args.flags.root || '.', scaffold: pos[0] || args.flags.root, mint: args.flags.root || '.', regen: pos[0] || args.flags.root, branch: pos[0], migrate: pos[0] || args.flags.root };
+  const writes = { init: pos[0] || '.', new: args.flags.root || '.', scaffold: pos[0] || args.flags.root, mint: args.flags.root || '.', regen: pos[0] || args.flags.root, branch: pos[0], migrate: pos[0] || args.flags.root };
   try {
     const run = () => table[cmd](S, pos, args.flags) || 0;
     return writes[cmd] ? withLock(path.resolve(writes[cmd]), run) : run();

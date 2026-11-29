@@ -59,6 +59,15 @@ step('init (existing inputs/ kept)', r.code === 0 && read('inputs/brief.md') ===
   && fs.existsSync(path.join(R, '_ids.md')) && fs.existsSync(path.join(R, 'V1.0/project.md')), r.err.trim());
 r = mds('init', R, '--name', 'Example app');
 step('init refuses an existing manifest', r.code === 1);
+{ // `init` alone: the current folder, named after it ("my-product" → "My product")
+  const H = path.join(tmp, 'my-product');
+  fs.mkdirSync(H);
+  const h = spawnSync(process.execPath, [MDS, 'init'], { encoding: 'utf8', cwd: H });
+  const manifest = fs.existsSync(path.join(H, 'V1.0/intent-format.md')) ? fs.readFileSync(path.join(H, 'V1.0/intent-format.md'), 'utf8') : '';
+  step('init alone uses the current folder and its name', h.status === 0 && /name: "?My product"?/.test(manifest)
+    && fs.existsSync(path.join(H, 'V1.0/project.md')) && checkCounts(H).code === 0, (h.stderr || '').trim());
+  fs.rmSync(H, { recursive: true, force: true });
+}
 
 /* ---------- 2. new cards of every type ---------- */
 const C = {}; const F = {};
