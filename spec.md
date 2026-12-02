@@ -285,7 +285,8 @@ why means removing its mark. Health counts both marks (S-CONF-2); `intent-format
 **S-BODY-8 · Ask markers.** A question for the owner that no card value can hold yet — an
 unknown fact, a doubt about one sentence — is written where it belongs, inside the sentence,
 as `[ask: <question>]`. It is allowed in any authored body line of any card, never in front
-matter, a status line or a generated section. It is not a blind spot (`—` says *unknown*) and
+matter, a status line or a generated section. Inside inline code (backticks) it is an example
+of the syntax, not a question, and is not counted. It is not a blind spot (`—` says *unknown*) and
 not a guess (`[assumed]` says *probably*): it says *somebody must answer this*. Health counts
 ask markers as **asks** — open, later, and due (S-CONF-2); `intent-format open` lists each with its card
 and line, due ones first. An answer rewrites the sentence and the marker goes. When the owner says

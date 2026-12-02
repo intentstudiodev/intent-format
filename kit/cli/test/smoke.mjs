@@ -632,13 +632,13 @@ step('W052 · W053 · W051 · I030 reported', cs.has('W052') && cs.has('W053') &
 fs.writeFileSync(dpath, decText('decided: 2026-11-10\nby: owner\n', '../../inputs/note.md'));
 fs.writeFileSync(tech, fs.readFileSync(tech, 'utf8').replace(/## Why\nsame as #ZZ999999/, '## Why\nnone'));
 const feat = path.join(Q, 'V1.0/features/ft000002-browse-items.md');
-fs.writeFileSync(feat, fs.readFileSync(feat, 'utf8').replace(/## Why\n—/, '## Why\nFinding things is the point.').replace(/## Description\n—/, '## Description\nA Member finds an item by name [ask: also by tag?]; the list is sorted by date [ask: newest first? · later 2026-11-12].'));
+fs.writeFileSync(feat, fs.readFileSync(feat, 'utf8').replace(/## Why\n—/, '## Why\nFinding things is the point.').replace(/## Description\n—/, '## Description\nA Member finds an item by name [ask: also by tag?]; the list is sorted by date [ask: newest first? · later 2026-11-12]. An example of the marker, in backticks, is not a question: `[ask: is this counted?]`.'));
 k = checkCounts(Q);
 cs = codes(k.json);
 const op = mds('open', Q);
 step('decision keys and Source fixed; intent-format open lists the assumed Outcome', !cs.has('W052') && !cs.has('W053') && !cs.has('W051') && !cs.has('I030') && k.json.health[0].why.inherited === 1
   && op.code === 0 && op.out.includes(`#${dm[1]} Keep it simple? · Outcome`) && op.out.includes('Why missing (why debt) (')
-  && k.json.health[0].asks.open === 1 && k.json.health[0].asks.later === 1 && op.out.includes('Questions to the owner ([ask: …]) (2)') && op.out.includes('also by tag?') && op.out.includes('later 2026-11-12'),
+  && k.json.health[0].asks.open === 1 && k.json.health[0].asks.later === 1 && op.out.includes('Questions to the owner ([ask: …]) (2)') && op.out.includes('also by tag?') && op.out.includes('later 2026-11-12') && !op.out.includes('is this counted?'),
   op.out.split('\n').slice(0, 5).join(' | ') + ` · asks ${JSON.stringify(k.json.health[0].asks)}`);
 
 // a "later" ask older than ask.again days is due: counted, flagged, listed first

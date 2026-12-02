@@ -256,13 +256,14 @@ function parseWhy(S, c, sec, idxs, def, bs) {
   c.why = w;
 }
 
-/** [ask: …] markers in authored body lines: questions to the owner, counted in health and listed by intent-format open. */
+/** [ask: …] markers in authored body lines: questions to the owner, counted in health and listed by intent-format open.
+ *  A marker inside inline code (backticks) is an example of the syntax, not a question: it is not counted. */
 function scanAsks(S, c) {
   const { lines, sk, mask } = c;
   const gear = sk.sections.filter((s) => s.gear);
   for (let i = sk.preStart; i < lines.length; i++) {
     if (mask?.[i] || gear.some((s) => i >= s.idx && i < s.end)) continue;
-    for (const m of lines[i].matchAll(S.R.askMarker)) c.asks.push({ idx: i, question: m.groups.q.trim(), later: m.groups.date || null });
+    for (const m of lines[i].replace(/`[^`]*`/g, (code) => ' '.repeat(code.length)).matchAll(S.R.askMarker)) c.asks.push({ idx: i, question: m.groups.q.trim(), later: m.groups.date || null });
   }
 }
 

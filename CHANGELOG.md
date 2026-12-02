@@ -5,6 +5,10 @@ the next version collect under `## Unreleased`. Decision numbers (`D25`), `_work
 inventory rows (`00-03 #n`, `04-07 #n`) refer to the maintainers' working notes, which are not
 published.
 
+## Unreleased
+
+- **A quoted `[ask: …]` is an example, not a question.** An ask marker inside inline code (backticks) is no longer counted or listed by `intent-format open`; a card that describes the marker itself no longer shows false questions. S-BODY-8.
+
 ## 1.2 (2026-11-12) — files read as plain language; why and confidence
 
 - **Renamed.** The format is Intent Format (identifier `IntentFormat/1.2`; the old `MDStandard/…` spellings are read and migrated). The CLI is `intent-format` (was `mds`): `kit/cli/intent-format.mjs`, package bin `intent-format`. The repository is `intentstudiodev/intent-format` (was `mdstandard`; old links redirect).
