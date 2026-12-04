@@ -15,11 +15,11 @@ reads as plain language, adds **`## Why`** to every card type — each type has 
 constraint) — with the values `none`, `same as #<id>` and `—` (why debt), **`[ask: …]`** markers
 for questions to the owner, **confidence marks** `[likely]` / `[assumed]`, `decided:` / `by:` /
 `superseded-by:` on decisions, `Source` links only into `inputs/`, and `intent-format open`. What changed:
-`CHANGELOG.md`. **Shells** — persistent UI is a card of type `shell`, bound per placement,
+`FORMAT-CHANGELOG.md`. **Shells** — persistent UI is a card of type `shell`, bound per placement,
 never a screen at the root; spec 6.4. **Navigation** — variants stack, one navigation list per
 shell, `intent-format frame` and `intent-format next`; spec 6.4, S-PKG-8. **User types** — `role` cards replace the
 Roles table (S-TYPE-15, `intent-format migrate`). Schema and spec change only when real use proves a need;
-every change is listed in `CHANGELOG.md`.
+every change is listed in `FORMAT-CHANGELOG.md`.
 
 ## Get it
 

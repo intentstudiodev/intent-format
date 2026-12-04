@@ -7,6 +7,7 @@ published.
 
 ## Unreleased
 
+- **This file is `FORMAT-CHANGELOG.md`** (was `CHANGELOG.md`), so it is never mistaken for the harness's or a project's.
 - **A quoted `[ask: …]` is an example, not a question.** An ask marker inside inline code (backticks) is no longer counted or listed by `intent-format open`; a card that describes the marker itself no longer shows false questions. S-BODY-8.
 
 ## 1.2 (2026-11-12) — files read as plain language; why and confidence
