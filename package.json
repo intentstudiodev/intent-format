@@ -7,7 +7,7 @@
     "intent-format": "kit/cli/intent-format.mjs"
   },
   "scripts": {
-    "test": "node kit/cli/test/smoke.mjs && node kit/cli/test/nav.mjs && node kit/cli/test/roles.mjs"
+    "test": "node kit/cli/test/smoke.mjs && node kit/cli/test/nav.mjs && node kit/cli/test/roles.mjs && node kit/cli/test/types.mjs"
   },
   "engines": {
     "node": ">=18"

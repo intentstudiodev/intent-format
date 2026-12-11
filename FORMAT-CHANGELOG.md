@@ -7,6 +7,15 @@ published.
 
 ## Unreleased
 
+- **How a new knowledge type gets in**: `knowledge-types.md`, one page. A new type appears only when the knowledge
+  fits no existing one: first an existing type, then an existing type with one more field (`x-` keys and sections),
+  then a type of your own (`x-<slug>`), and only then an official type, when several need it and it was used first.
+  It also says what a type of your own can do today and what it cannot yet (it is kept safely, but its questions
+  are not in the open list).
+- **A check for it**: `node kit/cli/test/types.mjs`, part of `npm test`, names every part an official type is
+  missing (its entry, its blank, its sheet, its place in the spec, its example card) and says when the kit is out
+  of date with `schema.json`. It found one at once: the example project has no `shell` card.
+
 - **This file is `FORMAT-CHANGELOG.md`** (was `CHANGELOG.md`), so it is never mistaken for the harness's or a project's.
 - **A quoted `[ask: …]` is an example, not a question.** An ask marker inside inline code (backticks) is no longer counted or listed by `intent-format open`; a card that describes the marker itself no longer shows false questions. S-BODY-8.
 

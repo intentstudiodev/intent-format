@@ -41,6 +41,7 @@ Don't read the full spec unless a sheet sends you there.
 | You are about to… | Read |
 |---|---|
 | decide which type something is (modelling) | `types/_overview.md` (one page) |
+| nothing fits: one more field on a card, or a type of your own | `knowledge-types.md` at the standard's root, steps 1 to 3. A new type only when no existing one fits |
 | write or edit a screen | `intent-format frame <root> <screen>`, then `types/screen.md` |
 | shape navigation, frames, platforms | **How to model** in `types/shell.md` |
 | write or edit a card of type X | `types/X.md` (X = project, screen, component, shell, userflow, ia, rule, api, feature, edge-case, backend, tech, decision, comment) |

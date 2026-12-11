@@ -36,6 +36,7 @@ every change is listed in `FORMAT-CHANGELOG.md`.
 
 - **People** (designers, product owners, developers): this README, then `spec.md` — the
   normative text, rules numbered `S-<TOPIC>-<n>`. `rationale.md` explains the choices.
+  `knowledge-types.md` says how a new kind of knowledge gets in: an existing type first, a new one last.
 - **Agents**: `kit/skills/intent-format/` — a one-page router plus one sheet per card type — and
   `kit/skills/kb-cold-start/` for building a KB from raw inputs. They open `spec.md` only to
   settle an edge case.

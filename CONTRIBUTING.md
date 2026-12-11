@@ -8,7 +8,8 @@ Thanks for helping. Intent Format is made by one person, in the open. This repos
   paste a small example card if you can. Made-up content is fine; don't paste anything private.
   As it's one person, replies can take a while: we'll do our best to get back to you soon, but can't promise when.
 - **Proposing a change to the spec or schema:** open an issue (**Idea or change to the format**) first and describe the problem it
-  solves, with a real example. The standard changes only when real use proves a need.
+  solves, with a real example. The standard changes only when real use proves a need. For a new or changed card type,
+  `knowledge-types.md` says what must be true first and names every part to change.
 - **Pull requests** are welcome. They are carried into the working copy by hand and shipped in the
   next version; you are credited in `FORMAT-CHANGELOG.md`.
 - **A release that changes the shape of files** (a key, a section, a folder, a name) adds its step to
