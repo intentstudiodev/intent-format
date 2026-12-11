@@ -19,6 +19,7 @@ import { frameOf, renderFrame } from './lib/frame.mjs';
 import { ensureAgentFiles } from './lib/agents.mjs';
 import { migrate } from './lib/migrate.mjs';
 import { openList, renderOpen } from './lib/open.mjs';
+import { searchCards, renderSearch, sliceOf, renderSlice } from './lib/find.mjs';
 
 const HELP = `intent-format — Intent Format knowledge-base tool
 
@@ -56,6 +57,13 @@ Commands
   open <root> [--ws V1.0] [--json]
         The open list: [ask: …] questions, open decisions, [assumed] and [likely] marks, whys
         missing, other blind spots per card. What to ask the owner next.
+  search <root> <word> [<word> …] [--ws V1.0] [--type <type>] [--limit 8] [--json]
+        The few cards that hold all the words, best first: a word in the name counts most,
+        then a heading, then the text. Each with its path and the lines that match.
+  slice <root> <card core or name> [--ws V1.0] [--full] [--json]
+        One card as written, then one line and a sentence for every card it links to and
+        every card that links to it. Read this instead of opening the files one by one.
+        --full gives each of those at length, with its why.
   frame <root> <screen core or name> [--ws V1.0] [--json]
         What surrounds a screen at each placement: the resolved shell and its stacked
         variants, parts, navigation and the Places inside contract.
@@ -72,7 +80,7 @@ Maintainer only
 
 Exit codes: 0 ok · 1 errors in the KB, problems, or command refused · 2 usage error`;
 
-const BOOL = new Set(['json', 'help', 'h']);
+const BOOL = new Set(['json', 'help', 'h', 'full']);
 
 function parseArgs(argv) {
   const pos = [], flags = {};
@@ -322,6 +330,34 @@ function cmdFrame(S, pos, f) {
   else console.log(renderFrame(screen, rows));
 }
 
+// search: the few cards that hold all the words. Read-only.
+function cmdSearch(S, pos, f) {
+  const [root, ...words] = pos;
+  if (!root || !words.length) throw new Usage('search <root> <word> [<word> …] [--ws V1.0] [--type <type>] [--limit 8] [--json]');
+  const P = requireProject(S, root);
+  const ws = pickWorkspace(P, f.ws);
+  if (f.type && !S.raw.typeRoster.includes(f.type)) throw new Usage(`--type must be one of ${S.raw.typeRoster.join(', ')}`);
+  const limit = f.limit ? Math.max(1, parseInt(f.limit, 10) || 8) : 8;
+  checkProject(S, P, { ws: ws.folder, skipGenerated: true });
+  const r = searchCards(S, ws, words.join(' ').split(/\s+/), { type: f.type || null, limit });
+  console.log(f.json ? JSON.stringify(r, null, 2) : renderSearch(r));
+}
+
+// slice: one card whole, with a short form of every card it links to and every card that links to it. Read-only.
+function cmdSlice(S, pos, f) {
+  const [root, ...rest] = pos, what = rest.join(' ');
+  if (!root || !what) throw new Usage('slice <root> <card core or name> [--ws V1.0] [--full] [--json]');
+  const P = requireProject(S, root);
+  const ws = pickWorkspace(P, f.ws);
+  checkProject(S, P, { ws: ws.folder, skipGenerated: true });
+  const key = what.replace(/^#/, ''), cards = ws.cards.filter((c) => c.id && c.name);
+  const byName = cards.filter((c) => c.name.toLowerCase() === what.toLowerCase());
+  const card = cards.find((c) => c.id === key.toUpperCase()) || (byName.length === 1 ? byName[0] : null);
+  if (!card) throw new Refused(byName.length > 1 ? `several cards are named "${what}" — use the core: ${byName.map((c) => `#${c.id} (${c.type})`).join(', ')}` : `no card ${what} in ${ws.folder} — intent-format search finds it by words`);
+  const s = sliceOf(S, ws, card);
+  console.log(f.json ? JSON.stringify(s, null, 2) : renderSlice(s, { full: !!f.full }));
+}
+
 function cmdOpen(S, pos, f) {
   let root = path.resolve(pos[0] || f.root || '.');
   let ws = f.ws ? 'V' + vNorm(f.ws) : null;
@@ -348,7 +384,7 @@ export function main(argv) {
   try { args = parseArgs(argv); } catch (e) { console.error(e.message); return 2; }
   const [cmd, ...pos] = args.pos;
   if (!cmd || args.flags.help || args.flags.h || cmd === 'help') { console.log(HELP); return cmd || args.flags.help || args.flags.h ? 0 : 2; }
-  const table = { init: cmdInit, new: cmdNew, scaffold: cmdScaffold, mint: cmdMint, check: cmdCheck, regen: cmdRegen, branch: cmdBranch, archive: cmdArchive, next: cmdNext, frame: cmdFrame, migrate: cmdMigrate, open: cmdOpen, 'build-kit': cmdBuildKit };
+  const table = { init: cmdInit, new: cmdNew, scaffold: cmdScaffold, mint: cmdMint, check: cmdCheck, regen: cmdRegen, branch: cmdBranch, archive: cmdArchive, next: cmdNext, frame: cmdFrame, search: cmdSearch, slice: cmdSlice, migrate: cmdMigrate, open: cmdOpen, 'build-kit': cmdBuildKit };
   if (!table[cmd]) { console.error(`unknown command "${cmd}"\n\n${HELP}`); return 2; }
   // writing commands hold the project lock: parallel agents on one project take turns
   const writes = { init: pos[0] || '.', new: args.flags.root || '.', scaffold: pos[0] || args.flags.root, mint: args.flags.root || '.', regen: pos[0] || args.flags.root, branch: pos[0], archive: pos[0], migrate: pos[0] || args.flags.root };

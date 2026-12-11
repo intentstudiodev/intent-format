@@ -43,6 +43,7 @@ Don't read the full spec unless a sheet sends you there.
 
 | You are about to… | Read |
 |---|---|
+| find cards by their words, or see one card with its links (optional) | `intent-format search <root> <words>` · `intent-format slice <root> <core>`. A text search of the folder and opening the files do the same; use whichever is at hand |
 | decide which type something is (modelling) | `types/_overview.md` (one page) |
 | nothing fits: one more field on a card, or a type of your own | `knowledge-types.md` at the standard's root, steps 1 to 3. A new type only when no existing one fits |
 | write or edit a screen | `intent-format frame <root> <screen>`, then `types/screen.md` |
