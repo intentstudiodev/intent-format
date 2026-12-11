@@ -7,15 +7,6 @@ published.
 
 ## Unreleased
 
-- **`intent-format search <root> <words>`**: the cards of a version in which every word occurs, best first (a word in
-  the name counts most, then a heading, then the text), each with its path and the lines that match. `--type`,
-  `--limit`, `--json`. It reads what a person wrote: no front matter, no generated section.
-- **`intent-format slice <root> <card>`**: one card as written, then one line and a sentence (type, status, how it is
-  linked, what it is) for every card its text names and every card whose text names it; `--full` gives those at
-  length, with their why. Both commands write nothing, and both are optional: nothing in the format or the harness
-  needs them. In trials on 64, 118 and 463 cards they changed neither how right nor how fast an agent's answers
-  were; they mean fewer files opened.
-
 - **`intent-format archive <root> <version>`**: makes a version read-only history. It sets `lifecycle: archived` and
   brings the cards' status lines up to date once; after that `regen` skips the version. Setting `archived` by hand
   left the lines saying "in-progress" for good, because `regen` never touched them again (S-VER-6).
