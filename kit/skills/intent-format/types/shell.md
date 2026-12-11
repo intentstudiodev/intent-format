@@ -37,7 +37,7 @@ The frame around places: what is always there, where it leads, and the rules for
 | `opens-as` | no | a value of ### Opens-as in project.md (or `Page`) — Overlay shells only: the presentation this shell frames (Modal, Bottom sheet …); every placement with that presentation resolves to it. |
 | `flow` | no | pattern `^UF\d{6}$` — Stepper shells only: the user flow whose steps the stepper shows; progress and order come from it, never from a hand-written list. |
 | `origin` | no | `<kb>/<core>` — written by import |
-| `x-*` | no | extension keys; kept untouched, always last |
+| `x-*` | no | custom keys; kept untouched, always last |
 
 Keys in this order. Unknown = `—` (never quoted); `version`-like values are quoted.
 

@@ -1,6 +1,9 @@
 ---
 name: intent-format
-description: Read, write, check and answer questions from Intent Format knowledge bases — markdown KBs describing a software product (screens, components, user flows, IA maps, rules, APIs, backend, tech, decisions). Use whenever you create or edit a KB card, or work in a folder that contains an intent-format.md manifest.
+description: Use when you create, edit or check Intent Format cards, or work in a folder that has intent-format.md. Product knowledge as Markdown cards; routes to the type sheets and commands.
+license: MIT
+metadata:
+  author: Intent Studio
 ---
 
 # Intent Format — router

@@ -2,14 +2,17 @@
 // step. Written when missing, never overwritten — they belong to the project once created.
 import fs from 'node:fs';
 import path from 'node:path';
-import { STANDARD_DIR } from './schema.mjs';
+import { STANDARD_DIR, SCHEMA_PATH } from './schema.mjs';
 import { exists, toPosix } from './util.mjs';
+
+// the version the cards are written in, from the schema (the text once said "1.0" whatever the version)
+const VERSION = JSON.parse(fs.readFileSync(SCHEMA_PATH, 'utf8')).standard.split('/')[1];
 
 export function agentsText(root, name) {
   const std = toPosix(path.relative(root, STANDARD_DIR)) || '.';
   return `# ${name} — knowledge base
 
-This folder is a knowledge base in **Intent Format 1.0**: one markdown card per screen,
+This folder is a knowledge base in **Intent Format ${VERSION}**: one markdown card per screen,
 shell, flow, map, rule, API, feature and decision. The standard lives at \`${std}\` (relative to
 this folder).
 

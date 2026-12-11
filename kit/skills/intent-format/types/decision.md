@@ -24,7 +24,7 @@ A question that needs or got a decision: options, outcome and the cards it affec
 | `by` | no | Who decided: owner, agent, or the name of a role card. |
 | `superseded-by` | no | pattern `^DC\d{6}$` — Superseded only: the DC core of the decision that replaced this one. |
 | `origin` | no | `<kb>/<core>` — written by import |
-| `x-*` | no | extension keys; kept untouched, always last |
+| `x-*` | no | custom keys; kept untouched, always last |
 
 Keys in this order. Unknown = `—` (never quoted); `version`-like values are quoted.
 

@@ -74,10 +74,11 @@ export function rewriteCard(S, ws, card, gen, status) {
 }
 
 /** Compute every file regen would write. Returns [{file, text|null}] (null = delete). */
-export function plan(S, P) {
+export function plan(S, P, opts = {}) {
   const writes = [];
   for (const ws of P.workspaces) {
-    if (S.raw.lifecycles.readOnly.includes(ws.lifecycle)) continue;
+    // a read-only workspace is skipped, except the one `archive` is freezing: its status lines are refreshed once
+    if (S.raw.lifecycles.readOnly.includes(ws.lifecycle) && !(opts.refresh || []).includes(ws.folder)) continue;
     const ctx = makeContext(S, ws);
     const changes = new Map();
     for (const c of ws.cards) if (c.id) changes.set(c, changeOf(S, ws, c));

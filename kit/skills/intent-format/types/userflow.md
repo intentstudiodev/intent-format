@@ -27,7 +27,7 @@ A journey in one file: typed steps, an ordered step list per variant, and fork w
 | `users` | no | The user types this card is for: one role card name, or a list; omitted = every user type whose states include its state. |
 | `platform` | no | a value of ### Platforms in project.md (or `All`) — Platforms this flow runs on; omitted = all. Its steps are framed per platform. |
 | `origin` | no | `<kb>/<core>` — written by import |
-| `x-*` | no | extension keys; kept untouched, always last |
+| `x-*` | no | custom keys; kept untouched, always last |
 
 Keys in this order. Unknown = `—` (never quoted); `version`-like values are quoted.
 

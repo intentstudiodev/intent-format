@@ -21,7 +21,7 @@ One remark, attached from the cards it is about; its text lives only here.
 | `author` | yes | Who wrote it (name or role). |
 | `date` | no | pattern `^\d{4}-\d{2}-\d{2}$` — When it was written (authored value). |
 | `origin` | no | `<kb>/<core>` — written by import |
-| `x-*` | no | extension keys; kept untouched, always last |
+| `x-*` | no | custom keys; kept untouched, always last |
 
 Keys in this order. Unknown = `—` (never quoted); `version`-like values are quoted.
 

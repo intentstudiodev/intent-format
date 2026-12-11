@@ -22,7 +22,7 @@ The front door: what the product is and for whom, main use cases, constraints, v
 | `industry` | no | The product's domain, free text (E-commerce, Travel, Fintech, Health, Education, Media, SaaS tool, Logistics, Hospitality, Real estate, Social, Gaming …). Agents read it first: it sets the vocabulary, the usual journeys and the rules that apply. |
 | `audience` | no | Who the product is sold or given to: B2C, B2B, B2B2C, Internal system, Marketplace — one or several. With industry it frames every suggestion an agent makes. |
 | `origin` | no | `<kb>/<core>` — written by import |
-| `x-*` | no | extension keys; kept untouched, always last |
+| `x-*` | no | custom keys; kept untouched, always last |
 
 Keys in this order. Unknown = `—` (never quoted); `version`-like values are quoted.
 

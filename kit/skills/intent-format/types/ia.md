@@ -23,7 +23,7 @@ One IA map: screens arranged in a hierarchy plus lateral edges — pure arrangem
 | `platform` | no | a value of ### Platforms in project.md (or `All`) — Platforms this map applies to; omitted = All. |
 | `default` | no | `true` · `false` — true = the default map of its state; at most one per state. |
 | `origin` | no | `<kb>/<core>` — written by import |
-| `x-*` | no | extension keys; kept untouched, always last |
+| `x-*` | no | custom keys; kept untouched, always last |
 
 Keys in this order. Unknown = `—` (never quoted); `version`-like values are quoted.
 

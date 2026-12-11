@@ -61,6 +61,9 @@ Commands
         variants, parts, navigation and the Places inside contract.
   branch <root> <from> <to>
         Copy workspace V<from> to V<to> (version, lifecycle: in-progress, based-on); regen.
+  archive <root> <version>
+        Make a version read-only history: sets lifecycle: archived and brings its cards'
+        status lines up to date once. After that regen skips it; check still reads it.
 
 Maintainer only
   build-kit
@@ -109,7 +112,7 @@ function requireProject(S, root) {
   return P;
 }
 
-function regenProject(S, root, log = console.log) {
+function regenProject(S, root, log = console.log, opts = {}) {
   const P = loadProject(S, root);
   const r = checkProject(S, P, { skipGenerated: true });
   const errors = r.diagnostics.filter((d) => d.severity === 'error');
@@ -117,7 +120,7 @@ function regenProject(S, root, log = console.log) {
     for (const d of errors) log(`${d.severity} ${d.code} ${d.path}:${d.line} ${d.message}`);
     throw new Refused(`regen refused: ${errors.length} error(s) — fix them and run again`);
   }
-  const changed = apply(P, plan(S, P));
+  const changed = apply(P, plan(S, P, opts));
   const ws = P.workspaces[P.workspaces.length - 1];
   changed.push(...ensureAgentFiles(P.root, ws?.name || path.basename(P.root)));
   log(`regen: ${changed.length} file(s) changed`);
@@ -270,6 +273,20 @@ function cmdBranch(S, pos) {
   regenProject(S, P.root);
 }
 
+// archive: the version becomes read-only history. Its cards' status lines are brought up to date once, then regen leaves it alone.
+function cmdArchive(S, pos) {
+  const [root, version] = pos;
+  if (!root || !version) throw new Usage('archive <root> <version>   e.g. archive kb V1.0');
+  const P = requireProject(S, root);
+  const ws = P.byVersion.get(vNorm(version));
+  if (!ws) throw new Refused(`no workspace V${vNorm(version)} in ${P.root}`);
+  const file = path.join(ws.dir, 'intent-format.md');
+  if (!exists(file)) throw new Refused(`V${ws.version} has no intent-format.md`);
+  setManifest(S, file, { lifecycle: 'archived' });
+  console.log(`V${ws.version} archived: read-only from now on`);
+  regenProject(S, P.root, console.log, { refresh: [ws.folder] });
+}
+
 const MDS = `node "${toPosix(path.join(STANDARD_DIR, 'kit', 'cli', 'intent-format.mjs'))}"`;
 
 function cmdMigrate(S, pos, f) {
@@ -331,10 +348,10 @@ export function main(argv) {
   try { args = parseArgs(argv); } catch (e) { console.error(e.message); return 2; }
   const [cmd, ...pos] = args.pos;
   if (!cmd || args.flags.help || args.flags.h || cmd === 'help') { console.log(HELP); return cmd || args.flags.help || args.flags.h ? 0 : 2; }
-  const table = { init: cmdInit, new: cmdNew, scaffold: cmdScaffold, mint: cmdMint, check: cmdCheck, regen: cmdRegen, branch: cmdBranch, next: cmdNext, frame: cmdFrame, migrate: cmdMigrate, open: cmdOpen, 'build-kit': cmdBuildKit };
+  const table = { init: cmdInit, new: cmdNew, scaffold: cmdScaffold, mint: cmdMint, check: cmdCheck, regen: cmdRegen, branch: cmdBranch, archive: cmdArchive, next: cmdNext, frame: cmdFrame, migrate: cmdMigrate, open: cmdOpen, 'build-kit': cmdBuildKit };
   if (!table[cmd]) { console.error(`unknown command "${cmd}"\n\n${HELP}`); return 2; }
   // writing commands hold the project lock: parallel agents on one project take turns
-  const writes = { init: pos[0] || '.', new: args.flags.root || '.', scaffold: pos[0] || args.flags.root, mint: args.flags.root || '.', regen: pos[0] || args.flags.root, branch: pos[0], migrate: pos[0] || args.flags.root };
+  const writes = { init: pos[0] || '.', new: args.flags.root || '.', scaffold: pos[0] || args.flags.root, mint: args.flags.root || '.', regen: pos[0] || args.flags.root, branch: pos[0], archive: pos[0], migrate: pos[0] || args.flags.root };
   try {
     const run = () => table[cmd](S, pos, args.flags) || 0;
     return writes[cmd] ? withLock(path.resolve(writes[cmd]), run) : run();

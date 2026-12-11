@@ -27,7 +27,7 @@ A card of an existing type is found by every tool at once: the index, the open l
 
 ## 2. Does an existing type fit with one more field?
 
-A card may carry fields of its own without any new type (`spec.md`, section 11): `x-<name>` keys in the front
+A card may carry fields of its own without any new type (`spec.md`, section 11, Custom knowledge types): `x-<name>` keys in the front
 matter, written last, and `## x-<name>` sections. Tools keep them byte for byte. An audience is a `role` card with
 `## x-channels`; a release environment is a `backend` card with `x-environment: staging`.
 

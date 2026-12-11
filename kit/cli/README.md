@@ -23,6 +23,7 @@ algorithms (how to compute a generated section, how to compare versions).
 | `check <root> [--ws V1.0] [--json]` | Prints `<severity> <code> <path>:<line> <message>`, then `Summary: E errors · W warnings · I infos` and one health line per workspace: cards · blind spots with a breakdown by kind (status · front matter · required sections · list items · requirement slots · relation targets; `--json`: `health[].blindSpotsByKind`) · unresolved placeholders · open decisions, then why (filled · inherited · none · debt), confidence (assumed · likely) and asks. `<root>` may also be a workspace folder. |
 | `regen <root>` | Refuses when `check` finds errors. Otherwise writes, per non-archived workspace: card title lines, status lines (with `new / unchanged / changed: <Part>` against `based-on`), refreshed bound-reference names/paths, hand references on relation lines upgraded to bound, sub-document anchors, ordered-line numbering, `—` for forgiveness values, every `⚙` section of the schema registry (only when non-empty, after all authored sections), folder `_index.md` rosters and `CHANGES.md` (only with `based-on`); and project-wide `_index.md` and `_ids.md` (Resolved · Retired, append-only · High-water marks). No dates. Prints the files it changed. |
 | `branch <root> <from> <to>` | Copies `V<from>/` to `V<to>/`, sets `version`, `lifecycle: in-progress`, `based-on: <from>` in the manifest, then runs `regen`. |
+| `archive <root> <version>` | Sets `lifecycle: archived` in that version's manifest and regenerates it once, so its status lines say `archived`; after that `regen` skips it. |
 | `migrate <root>` | Brings a KB up to date with the current version, idempotently, then runs `regen`. Files whose `standard:` key holds a pre-release name (`IntentFormat/1.0-draft.2`) get `IntentFormat/1.0`, in every workspace. Each row of the deprecated `### Roles` table becomes a role card (Description, States → `state:`), one core per role name across all workspaces so a role is the same card in every version; read-only workspaces are skipped; the table is removed and the `roles` module enabled. Exit 1 if a row had a problem. |
 | `next [<root>] [--ws V1.0] [--json]` | Reads the project folder and prints the one next step: during a cold start (set up · kickoff · proposal · owner review · scaffold · fill · check · report) and after it. State comes only from the project's files (`inputs/kickoff-answers.md`, `proposal/`, `report.md`, empty cards, check results), so a folder handed over half built picks up where it stopped. Fill order: project, features, shells, maps, screens, then the rest. Read-only. |
 | `open <root> [--ws V1.0] [--json]` | The open list of a workspace: `[ask: …]` questions with their card and line, open decisions, `[assumed]` and `[likely]` marks on Why texts and decision Outcomes, whys still `—` (why debt), other blind spots per card (by kind). What to ask the owner next. Read-only. |
@@ -31,7 +32,7 @@ algorithms (how to compute a generated section, how to compare versions).
 
 Versions may be written `1.1` or `V1.1`.
 
-Writing commands (`init`, `new`, `scaffold`, `mint`, `regen`, `branch`, `migrate`) hold `<root>/.intent-format.lock` while they run; a second one waits up to 30 s (a lock older than 2 min is stale). `init` and `regen` create `AGENTS.md` and `CLAUDE.md` at the root when missing and never overwrite them.
+Writing commands (`init`, `new`, `scaffold`, `mint`, `regen`, `branch`, `archive`, `migrate`) hold `<root>/.intent-format.lock` while they run; a second one waits up to 30 s (a lock older than 2 min is stale). `init` and `regen` create `AGENTS.md` and `CLAUDE.md` at the root when missing and never overwrite them.
 
 ### Exit codes
 
@@ -50,7 +51,7 @@ bytes (the smoke test asserts this with a hash of the whole tree).
 
 ## Diagnostics
 
-`check` implements **72 of the 73** schema diagnostics: all 5 errors, all 43 warnings, 24 of 25 infos.
+`check` implements **73 of the 74** schema diagnostics: all 5 errors, all 43 warnings, 25 of 26 infos.
 
 | Not checked | Why |
 |---|---|
@@ -58,7 +59,7 @@ bytes (the smoke test asserts this with a hash of the whole tree).
 
 Partial coverage (known limits, not yet checked):
 
-- **E005** can only fire for extension (`X*`/`Z*`) cores: E003 already ties every roster prefix to one type.
+- **E005** can only fire for the cores of custom types (`X*`/`Z*`): E003 already ties every roster prefix to one type.
 - **W006** Role values are checked in `## User stories` (reported as W037) and in User story blocks; the Roles table's States column is checked against States.
 - **W021** an unquoted qualifier value containing ` · ` cannot be told apart from a second qualifier; it is reported as an unknown or malformed qualifier.
 - **W028** variant pins are checked by name or core on screens/components and by flow-variant name on flows.

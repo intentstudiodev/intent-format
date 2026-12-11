@@ -27,7 +27,7 @@ A reusable part placed in screens or other components: what it does wherever it 
 | `component-type` | yes | `atom` · `molecule` · `organism` · `integration` — Size class; integration = wraps a third-party capability. |
 | `provider` | no | Who provides the wrapped capability (integration only). |
 | `origin` | no | `<kb>/<core>` — written by import |
-| `x-*` | no | extension keys; kept untouched, always last |
+| `x-*` | no | custom keys; kept untouched, always last |
 
 Keys in this order. Unknown = `—` (never quoted); `version`-like values are quoted.
 

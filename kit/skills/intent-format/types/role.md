@@ -24,7 +24,7 @@ A user type: who uses the product, why they come and how they use it. User stori
 | `state` | no | a State of project.md (one value or a list); omitted = Shared; only when States are declared |
 | `platform` | no | a value of ### Platforms in project.md (or `All`) — Platforms this role uses; omitted = all. Their frames are the app shells of these platforms. |
 | `origin` | no | `<kb>/<core>` — written by import |
-| `x-*` | no | extension keys; kept untouched, always last |
+| `x-*` | no | custom keys; kept untouched, always last |
 
 Keys in this order. Unknown = `—` (never quoted); `version`-like values are quoted.
 

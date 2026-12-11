@@ -7,6 +7,18 @@ published.
 
 ## Unreleased
 
+- **`intent-format archive <root> <version>`**: makes a version read-only history. It sets `lifecycle: archived` and
+  brings the cards' status lines up to date once; after that `regen` skips the version. Setting `archived` by hand
+  left the lines saying "in-progress" for good, because `regen` never touched them again (S-VER-6).
+- **One question, one home** (I032, info): the same `[ask: …]` on a second card of a version is named by `check`, and
+  `open` says where it was asked first. Parallel agents filling cards each wrote the same question on their own card.
+- **A new project's `AGENTS.md` names the format's real version.** It said "Intent Format 1.0" whatever the version.
+- **Section 11 is now "Custom knowledge types"** (it was "Extensions"): types, keys, sections and relations a
+  knowledge base adds for itself. The rules keep their numbers (S-EXT-1, S-EXT-2); nothing behaves differently.
+- **The two skills say when to use them first.** Some agent tools show only the first 60 characters of a skill's
+  description; ours got to "use when" at character 120 and 203. Both are under 200 characters now and name their
+  author and licence.
+
 - **How a new knowledge type gets in**: `knowledge-types.md`, one page. A new type appears only when the knowledge
   fits no existing one: first an existing type, then an existing type with one more field (`x-` keys and sections),
   then a type of your own (`x-<slug>`), and only then an official type, when several need it and it was used first.

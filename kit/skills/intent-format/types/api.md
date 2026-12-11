@@ -22,7 +22,7 @@ One API call: method, endpoint, what it does and the backend node that serves it
 | `method` | yes | pattern `^[A-Z][A-Z_]*$` — Uppercase method, e.g. GET, POST, PUT, PATCH, DELETE. |
 | `endpoint` | yes | Path or address, e.g. /items/{id}. |
 | `origin` | no | `<kb>/<core>` — written by import |
-| `x-*` | no | extension keys; kept untouched, always last |
+| `x-*` | no | custom keys; kept untouched, always last |
 
 Keys in this order. Unknown = `—` (never quoted); `version`-like values are quoted.
 

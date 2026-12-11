@@ -17,6 +17,10 @@ export function openList(S, ws) {
     for (const a of c.asks || []) asks.push({ core: c.id, name: c.name, path: c.rel, line: a.idx + 1, question: a.question, later: a.later, due: due(a.later) });
     if (c.type === 'decision' && S.openStatuses.includes(c.status)) decisions.push({ core: c.id, name: c.name, path: c.rel, status: c.status });
   }
+  { // the same question on a second card is listed, and says where it was asked first (check: I032)
+    const first = new Map(), norm = (q) => q.toLowerCase().replace(/\s+/g, ' ').replace(/[\s?.!…]+$/, '');
+    for (const a of asks) { const k = norm(a.question), f = first.get(k); if (!f) first.set(k, a); else if (f.core !== a.core) a.sameAs = f.core; }
+  }
   asks.sort((a, b) => (b.due ? 1 : 0) - (a.due ? 1 : 0));
   return { workspace: ws.folder, asks, blindSpots: blind, whyMissing, assumed, likely, openDecisions: decisions };
 }
@@ -24,7 +28,7 @@ export function openList(S, ws) {
 export function renderOpen(o) {
   const out = [`intent-format open · ${o.workspace}`];
   const block = (title, items, f) => { out.push('', `${title} (${items.length})`); for (const x of items) out.push('  ' + f(x)); if (!items.length) out.push('  none'); };
-  block('Questions to the owner ([ask: …])', o.asks, (x) => `#${x.core} ${x.name} · ${x.question}${x.later ? ` · later ${x.later}${x.due ? ' · due — ask again' : ''}` : ''} · ${x.path}:${x.line}`);
+  block('Questions to the owner ([ask: …])', o.asks, (x) => `#${x.core} ${x.name} · ${x.question}${x.later ? ` · later ${x.later}${x.due ? ' · due — ask again' : ''}` : ''}${x.sameAs ? ` · the same question as on #${x.sameAs}` : ''} · ${x.path}:${x.line}`);
   block('Open decisions', o.openDecisions, (x) => `#${x.core} ${x.name} · ${x.status} · ${x.path}`);
   block('Assumed (a guess — ask the owner)', o.assumed, (x) => `#${x.core} ${x.name} · ${x.where} · ${x.path}`);
   block('Likely (follows from inputs — confirm)', o.likely, (x) => `#${x.core} ${x.name} · ${x.where} · ${x.path}`);

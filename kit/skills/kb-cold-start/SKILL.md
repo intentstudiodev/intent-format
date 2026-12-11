@@ -1,6 +1,9 @@
 ---
 name: kb-cold-start
-description: Bootstrap an Intent Format knowledge base for a software project from raw inputs (description, prototypes, docs, repo). Use when a project is added for the first time, or when a large batch of new material arrives (e.g. the next version's designs). Produces a reviewed proposal first, then the KB and a short report.
+description: Use when a product's knowledge base is built for the first time, or a large batch of new material arrives. Turns raw inputs into Intent Format cards, with a reviewed proposal first.
+license: MIT
+metadata:
+  author: Intent Studio
 ---
 
 # KB cold start
@@ -63,7 +66,8 @@ Never mint an ID by hand; use `intent-format mint` for flow steps and variants.
 
 **Phase 5 — Fill per type**, in the order `intent-format next` gives: project, roles, features, **shells
 and maps before screens**, then components, flows and the rest. For each type, read only its type
-sheet, then fill the cards. Before each screen, run `intent-format frame <root> <screen>`: write the
+sheet, then fill the cards. When several agents fill in parallel, tell each which card owns each open
+question of `proposal/questions.md`: one question, one home (`check` names a question written twice, I032). Before each screen, run `intent-format frame <root> <screen>`: write the
 place's content, outcome and primary action by name — the frame it prints owns navigation,
 back, close and Continue.
 - facts come from evidence or owner answers — nothing else;

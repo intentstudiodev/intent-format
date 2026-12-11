@@ -25,7 +25,7 @@ A technology the product uses or considers: what it is, why, and the alternative
 | `license` | no | License or commercial terms. |
 | `provider` | no | Who provides or maintains it. |
 | `origin` | no | `<kb>/<core>` — written by import |
-| `x-*` | no | extension keys; kept untouched, always last |
+| `x-*` | no | custom keys; kept untouched, always last |
 
 Keys in this order. Unknown = `—` (never quoted); `version`-like values are quoted.
 

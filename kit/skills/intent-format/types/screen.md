@@ -28,7 +28,7 @@ A place the user can be: what it is for and what it is made of.
 | `opens-as` | no | a value of ### Opens-as in project.md (or `Page`) — Default presentation; omitted = Page. |
 | `shell` | no | pattern `^(?:SH\d{6}|none)$` — The shell this screen normally sits in (an SH core), or none; omitted = resolved per placement (section 6.4). |
 | `origin` | no | `<kb>/<core>` — written by import |
-| `x-*` | no | extension keys; kept untouched, always last |
+| `x-*` | no | custom keys; kept untouched, always last |
 
 Keys in this order. Unknown = `—` (never quoted); `version`-like values are quoted.
 

@@ -25,7 +25,7 @@ function keyRows(S, type) {
   for (const raw of t.keys) {
     const key = raw.replace(/\?$/, '');
     const req = raw.endsWith('?') ? 'no' : 'yes';
-    if (key === 'x-*') { rows.push([code('x-*'), 'no', 'extension keys; kept untouched, always last']); continue; }
+    if (key === 'x-*') { rows.push([code('x-*'), 'no', 'custom keys; kept untouched, always last']); continue; }
     const def = S.keyDef(type, key) || {};
     let text;
     if (key === 'standard') text = code(S.standard) + ' — always the first key';

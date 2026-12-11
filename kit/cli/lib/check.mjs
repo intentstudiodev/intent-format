@@ -75,6 +75,13 @@ function checkWorkspace(S, P, ws, add) {
   if (!exists(path.join(ws.dir, 'project.md'))) add('W032', ws.folder + '/', 1, 'workspace has no project.md');
   if (projects.length > 1) for (const p of projects.slice(1)) add('W032', p.rel, 1, 'more than one project card in the workspace');
   for (const sf of ws.subfolders) add('W031', sf, 1, 'type folders are flat (no subfolders)');
+  { // I032: one question, one home. Parallel writers each put the same question on their own card.
+    const first = new Map(), norm = (q) => q.toLowerCase().replace(/\s+/g, ' ').replace(/[\s?.!…]+$/, '');
+    for (const c of ws.cards) for (const a of c.asks || []) {
+      const k = norm(a.question), f = first.get(k);
+      if (!f) first.set(k, c); else if (f !== c) add('I032', c.rel, a.idx + 1, `the same question is on #${f.id} ${f.name} — keep it on the card that owns the fact`);
+    }
+  }
   for (const m of S.modules) {
     const has = exists(path.join(ws.dir, m));
     if (ws.modules.includes(m) && !has) add('I019', mrel, 1, `enabled module ${m}/ has no folder`);

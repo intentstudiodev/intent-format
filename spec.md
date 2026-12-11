@@ -179,7 +179,7 @@ unknown [W004]. A key not defined for the type MUST NOT be used [W003]; tools pr
 type's keys: `schema.json types.<type>.keys`.
 
 **S-FM-4 · Type.** `type:` MUST name a card type (S-TYPE-1), `manifest`, `index` or an
-extension type `x-<slug>` [E002].
+custom type `x-<slug>` [E002].
 
 **S-FM-5 · Name.** `name:` is the authored name; the title, reference text and filename slug
 render it. It MUST NOT contain `[` or `]` [W007].
@@ -239,7 +239,7 @@ is required when its absence is a real knowledge gap for its type; `Links`, `Tag
 and a heading MUST NOT repeat [W013].
 
 **S-BODY-4 · Unknown sections.** A `##` heading outside the registry is preserved where it
-stands among the authored sections; it SHOULD be a registry heading or an extension section
+stands among the authored sections; it SHOULD be a registry heading or a custom section
 `## x-<name>` (S-EXT-1) [I008].
 
 **S-BODY-5 · Zones.** The **authored zone** — front matter, sections without `⚙`,
@@ -289,7 +289,8 @@ matter, a status line or a generated section. Inside inline code (backticks) it 
 of the syntax, not a question, and is not counted. It is not a blind spot (`—` says *unknown*) and
 not a guess (`[assumed]` says *probably*): it says *somebody must answer this*. Health counts
 ask markers as **asks** — open, later, and due (S-CONF-2); `intent-format open` lists each with its card
-and line, due ones first. An answer rewrites the sentence and the marker goes. When the owner says
+and line, due ones first. One question has one home: the same question on a second card of the
+workspace is an info [I032]; keep it on the card that owns the fact. An answer rewrites the sentence and the marker goes. When the owner says
 *later*, the marker gains ` · later <YYYY-MM-DD>` and stays counted; after `ask.again` days (2) it
 is **due** and is asked again. *Unknown* is not an answer: the marker stays as it is. Only the
 owner closes a question as not relevant; a tool or agent MUST NOT drop one.
@@ -559,7 +560,7 @@ Link lines MUST have this shape [W038].
 
 **S-REL-1 · Closed vocabulary.** Relations come from `schema.json relations`, which gives each
 one's meaning, authored places, target types, qualifiers and generated reverse. A relation word
-outside it MUST NOT be used in a relation context, except an extension relation `x-<slug>`
+outside it MUST NOT be used in a relation context, except a custom relation `x-<slug>`
 [W016]. A relation MUST be legal where it is written — section, sub-document, step shape
 [W017]; its target MUST be of an allowed type [W018]; its lines MUST respect its cardinality
 [W022], such as exactly one `Served by` line. An explicit relation word overrides the section
@@ -568,7 +569,7 @@ default.
 **S-REL-2 · Default relations.** A section with a default relation (`defaultRelation` in the
 registry) takes prefix-less lines, `- <atom>[ · <key>: <value>]…[ — <note>]`. Writing the
 default word anyway is tolerated and SHOULD be dropped [I003]. Sub-document lines and `Edge`,
-`Branch`, `Entry`, `Outcome` and extension relations always carry their prefix.
+`Branch`, `Entry`, `Outcome` and custom relations always carry their prefix.
 
 **S-REL-3 · Ordered lines.** Where order is meaning — component lists and step lists — lines are numbered
 `1.`, `2.`, … and the order is the truth. Such sections MUST use numbered lines that never nest
@@ -881,7 +882,7 @@ A card without `id:`, with a malformed core, an unknown or reserved prefix, or a
 prefix MUST NOT exist [E003]. `regen` never mints; `intent-format new` or `intent-format mint` fixes a missing id.
 
 **S-ID-2 · Prefixes.** Card prefixes are in S-TYPE-1; sub-documents use `SV` (screen variant),
-`CV` (component variant), `HV` (shell variant) and `FS` (flow step). `X?` and `Z?` are reserved for extensions,
+`CV` (component variant), `HV` (shell variant) and `FS` (flow step). `X?` and `Z?` are reserved for custom types,
 which a KB MAY use without registration (S-EXT-1); `SS` for tool snapshots, which never appear
 in a KB.
 
@@ -951,7 +952,8 @@ first (`schema.json versions.fingerprint`). The result is `new` (core absent fro
 and a workspace without `based-on` SHOULD have none [I020]. There is no other change log.
 
 **S-VER-6 · Archived is read-only.** `regen` skips archived workspaces and `check` still reads
-them; authors SHOULD NOT edit them. Released workspaces stay editable.
+them; authors SHOULD NOT edit them. Released workspaces stay editable. `intent-format archive <root>
+<version>` sets the lifecycle and brings the status lines up to date once, before the workspace is frozen.
 
 **S-VER-7 · Moving changes between versions.** A card MAY be carried to another version of the
 same project by copying its file — same core — into that workspace and running `regen`.
@@ -1057,16 +1059,16 @@ the card's description, States → `state:`), one core per role name across all 
 the same role is the same card in every version; read-only workspaces are skipped; the table
 is removed and the `roles` module enabled. Stories need no change.
 
-## 11 Extensions
+## 11 Custom knowledge types
 
-**S-EXT-1 · No registration.** A KB MAY extend the standard without registering anything:
-extension types `x-<slug>` with `X?` or `Z?` prefixes; `x-*` front-matter keys, last and never
+**S-EXT-1 · No registration.** A KB MAY add knowledge of its own without registering anything:
+custom types `x-<slug>` with `X?` or `Z?` prefixes; `x-*` front-matter keys, last and never
 validated; authored `## x-<name>` sections, kept where they stand; `## ⚙ x-<name>` sections
-generated by extension tools; and extension relations, always prefixed: `- x-<slug>: <atom>…`.
+generated by a KB's own tools; and custom relations, always prefixed: `- x-<slug>: <atom>…`.
 Tools accept all of them and preserve them byte for byte.
 
 **S-EXT-2 · Evolution.** A minor version of the standard only adds; a major version ships a
-migration map, which MAY promote widely used extensions into the core.
+migration map, which MAY promote widely used custom types into the core (`knowledge-types.md`).
 
 ## Appendix A · Grammar
 

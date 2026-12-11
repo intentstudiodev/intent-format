@@ -23,7 +23,7 @@ A named exceptional situation: what happens (If/Then) and every place it can occ
 | `state` | no | a State of project.md (one value or a list); omitted = Shared; only when States are declared |
 | `severity` | no | `High` · `Medium` · `Low` — Impact if unhandled. |
 | `origin` | no | `<kb>/<core>` — written by import |
-| `x-*` | no | extension keys; kept untouched, always last |
+| `x-*` | no | custom keys; kept untouched, always last |
 
 Keys in this order. Unknown = `—` (never quoted); `version`-like values are quoted.
 

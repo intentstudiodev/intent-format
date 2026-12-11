@@ -22,7 +22,7 @@ A backend node of this product and its connections.
 | `state` | no | a State of project.md (one value or a list); omitted = Shared; only when States are declared |
 | `backend-type` | yes | `server` · `service` · `database` · `storage` · `integration` · `repo` · `environment` — Kind of node. |
 | `origin` | no | `<kb>/<core>` — written by import |
-| `x-*` | no | extension keys; kept untouched, always last |
+| `x-*` | no | custom keys; kept untouched, always last |
 
 Keys in this order. Unknown = `—` (never quoted); `version`-like values are quoted.
 

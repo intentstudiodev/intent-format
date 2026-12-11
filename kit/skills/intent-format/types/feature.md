@@ -29,7 +29,7 @@ A product domain (Feature) or a capability inside one (Sub-feature, with parent:
 | `parent` | no | pattern `^FT\d{6}$` — Sub-features only: FT core of their top-level Feature. |
 | `priority` | no | `High` · `Medium` · `Low` — Delivery priority. |
 | `origin` | no | `<kb>/<core>` — written by import |
-| `x-*` | no | extension keys; kept untouched, always last |
+| `x-*` | no | custom keys; kept untouched, always last |
 
 Keys in this order. Unknown = `—` (never quoted); `version`-like values are quoted.
 

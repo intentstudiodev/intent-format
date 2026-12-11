@@ -24,7 +24,7 @@ One business rule stated once, in plain words; every other card references it.
 | `status` | yes | status vocabulary below, or `—` |
 | `state` | no | a State of project.md (one value or a list); omitted = Shared; only when States are declared |
 | `origin` | no | `<kb>/<core>` — written by import |
-| `x-*` | no | extension keys; kept untouched, always last |
+| `x-*` | no | custom keys; kept untouched, always last |
 
 Keys in this order. Unknown = `—` (never quoted); `version`-like values are quoted.
 
