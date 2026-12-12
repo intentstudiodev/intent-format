@@ -7,6 +7,9 @@ published.
 
 ## Unreleased
 
+- **A screen or a flow may name a list of user types** (`users: [Guest, Member]`). The type sheets always said "one
+  role card name, or a list"; the check refused the list (W007). The schema now says what the sheets said.
+
 - **`intent-format archive <root> <version>`**: makes a version read-only history. It sets `lifecycle: archived` and
   brings the cards' status lines up to date once; after that `regen` skips the version. Setting `archived` by hand
   left the lines saying "in-progress" for good, because `regen` never touched them again (S-VER-6).

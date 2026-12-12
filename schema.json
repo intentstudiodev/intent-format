@@ -1009,6 +1009,7 @@
         {
           "key": "users",
           "required": false,
+          "list": true,
           "description": "The user types this card is for: one role card name, or a list; omitted = every user type whose states include its state."
         },
         {
@@ -1664,6 +1665,7 @@
         {
           "key": "users",
           "required": false,
+          "list": true,
           "description": "The user types this card is for: one role card name, or a list; omitted = every user type whose states include its state."
         },
         {
