@@ -72,3 +72,5 @@ only errors — files whose identity or format cannot be trusted — stop `regen
 Something wrong or unclear? [Open an issue](https://github.com/intentstudiodev/intent-format/issues/new/choose).
 How to help: [`CONTRIBUTING.md`](CONTRIBUTING.md). Everyone here follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 MIT licence.
+
+Made by [Vadim Melnikov](https://vadimmelnikov.com) at [Intent Studio](https://intentstudio.dev).
